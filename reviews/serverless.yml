@@ -1,0 +1,24 @@
+service: bookinfo-reviews
+provider:
+  name: aws
+  runtime: nodejs24.x
+  region: ap-southeast-1
+
+functions:
+  reviewV1:
+    handler: handler.reviewV1
+    events:
+      - httpApi: 'GET /review-v1'
+  reviewV2:
+    handler: handler.reviewV2
+    events:
+      - httpApi: 'GET /review-v2'
+  reviewV3:
+    handler: handler.reviewV3
+    events:
+      - httpApi: 'GET /review-v3'
+
+resources:
+  Outputs:
+    apiUrl:
+      Value: !GetAtt HttpApi.ApiEndpoint

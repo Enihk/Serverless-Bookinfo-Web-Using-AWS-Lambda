@@ -1,0 +1,15 @@
+service: bookinfo-product
+provider:
+  name: aws
+  runtime: nodejs24.x
+  region: ap-southeast-1
+  environment:
+    # Read parameters passed from Compose
+    DETAIL_URL: ${param:detailUrl}
+    REVIEW_URL: ${param:reviewUrl}
+    RATING_URL: ${param:ratingUrl}
+functions:
+  product:
+    handler: handler.getProduct
+    events:
+      - httpApi: 'GET /product'

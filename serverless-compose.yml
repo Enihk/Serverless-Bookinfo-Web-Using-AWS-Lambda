@@ -1,0 +1,17 @@
+# "org" ensures this Service is used with the correct Serverless Framework Access Key.
+org: khinezinzin7777
+# serverless-compose.yml
+services:
+  details:
+    path: details
+  ratings:
+    path: ratings
+  reviews:
+    path: reviews
+  product:
+    path: product
+    params:
+      # Automatically inject the API URLs of other services into the product service
+      detailUrl: ${service:details.apiUrl}
+      reviewUrl: ${service:reviews.apiUrl}
+      ratingUrl: ${service:ratings.apiUrl}

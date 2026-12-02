@@ -1,0 +1,16 @@
+service: bookinfo-ratings
+provider:
+  name: aws
+  runtime: nodejs24.x
+  region: ap-southeast-1
+
+functions:
+  ratings:
+    handler: handler.getRatings
+    events:
+      - httpApi: 'GET /ratings'
+
+resources:
+  Outputs:
+    apiUrl:
+      Value: !GetAtt HttpApi.ApiEndpoint
